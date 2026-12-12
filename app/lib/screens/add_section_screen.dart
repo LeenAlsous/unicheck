@@ -171,20 +171,23 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        DropdownButtonFormField<int>(
-          initialValue: courseId,
-          decoration: const InputDecoration(
-            labelText: 'Course',
-            border: OutlineInputBorder(),
-          ),
-          items: [
+        // Type to search, e.g. "cs330" or "database".
+        DropdownMenu<int>(
+          label: const Text('Course'),
+          hintText: 'Type a code or name',
+          expandedInsets: EdgeInsets.zero, // full width
+          enableFilter: true,
+          requestFocusOnTap: true,
+          menuHeight: 300,
+          leadingIcon: const Icon(Icons.search),
+          dropdownMenuEntries: [
             for (final course in courses)
-              DropdownMenuItem(
+              DropdownMenuEntry(
                 value: course.id,
-                child: Text('${course.code} - ${course.name}'),
+                label: '${course.code} - ${course.name}',
               ),
           ],
-          onChanged: (value) => setState(() => courseId = value),
+          onSelected: (value) => setState(() => courseId = value),
         ),
         if (courses.isEmpty) const Text('Add a course first.'),
         const SizedBox(height: 16),
@@ -212,20 +215,23 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
           ],
         ),
         const SizedBox(height: 16),
-        DropdownButtonFormField<int>(
-          initialValue: instructorId,
-          decoration: const InputDecoration(
-            labelText: 'Instructor',
-            border: OutlineInputBorder(),
-          ),
-          items: [
+        // Type to search, e.g. "sara" or "I1001".
+        DropdownMenu<int>(
+          label: const Text('Instructor'),
+          hintText: 'Type a name or university ID',
+          expandedInsets: EdgeInsets.zero,
+          enableFilter: true,
+          requestFocusOnTap: true,
+          menuHeight: 300,
+          leadingIcon: const Icon(Icons.search),
+          dropdownMenuEntries: [
             for (final instructor in instructors)
-              DropdownMenuItem(
+              DropdownMenuEntry(
                 value: instructor.id,
-                child: Text('${instructor.name} (${instructor.universityId})'),
+                label: '${instructor.name} (${instructor.universityId})',
               ),
           ],
-          onChanged: (value) => setState(() => instructorId = value),
+          onSelected: (value) => setState(() => instructorId = value),
         ),
         if (instructors.isEmpty) const Text('Add an instructor first.'),
         const SizedBox(height: 24),
