@@ -88,7 +88,9 @@ class Section {
   factory Section.fromJson(Map<String, dynamic> json) {
     final room = json['default_room'];
     final session = json['open_session'];
-    final hasOwnLocation = json['latitude'] != null;
+    // The section's own place (set by the admin or its instructor) wins over its usual room.
+    final hasOwnPlace = json['building'] != null;
+    final hasOwnPoint = json['latitude'] != null;
 
     return Section(
       id: json['id'],
@@ -98,12 +100,12 @@ class Section {
       courseName: json['course']['name'],
       instructorName: json['instructor']['name'],
       studentsCount: json['students_count'] ?? 0,
-      building: hasOwnLocation ? json['building'] : room?['building'],
-      roomNumber: hasOwnLocation ? json['room_number'] : room?['name'],
-      latitude: hasOwnLocation
+      building: hasOwnPlace ? json['building'] : room?['building'],
+      roomNumber: hasOwnPlace ? json['room_number'] : room?['name'],
+      latitude: hasOwnPoint
           ? (json['latitude'] as num).toDouble()
           : (room?['latitude'] as num?)?.toDouble(),
-      longitude: hasOwnLocation
+      longitude: hasOwnPoint
           ? (json['longitude'] as num).toDouble()
           : (room?['longitude'] as num?)?.toDouble(),
       maxAbsences: json['course']['max_absences'] ?? 0,

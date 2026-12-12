@@ -221,4 +221,23 @@ void main() {
     expect(section.scheduleLabel, 'Mon, Wed 11:00-12:30');
     expect(daysLabel('sun_tue_thu'), 'Sun, Tue, Thu');
   });
+
+  test('a section with a building but no GPS point yet', () {
+    final section = Section.fromJson({
+      'id': 5,
+      'number': '1',
+      'semester': '2026-1',
+      'course': {'id': 1, 'code': 'CS450', 'name': 'Mobile Development'},
+      'instructor': {'id': 2, 'name': 'Dr. Sara Haddad'},
+      'default_room': null,
+      'building': 'Science Faculty',
+      'room_number': '110',
+      'latitude': null,
+      'longitude': null,
+      'open_session': null,
+    });
+
+    expect(section.roomName, 'Science Faculty 110');
+    expect(section.latitude, null);
+  });
 }

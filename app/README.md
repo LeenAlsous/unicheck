@@ -30,8 +30,8 @@ exam schedule) and to see their excuses' status. Instructors use it to open the 
 and to review excuses: view the photo, then approve (the student becomes excused for that
 day) or reject.
 
-**Admin:** the admin's home adds students, instructors, courses and sections (with days and
-times). Each section's days and time show on its card; instructors change them under
+**Admin:** the admin's home adds students, instructors, courses and sections (with days,
+times, building, room and an optional GPS point). Admins don't give lectures. Each section's days and time show on its card; instructors change them under
 **Options** → **Section time**.
 
 **Section location:** instructors set where each section meets under **Options** →

@@ -67,8 +67,15 @@ class AdminTest extends TestCase
             'days' => 'mon_wed',
             'start_time' => '11:00',
             'end_time' => '12:30',
+            'building' => 'Science Faculty',
+            'room_number' => '204',
+            'latitude' => 32.0539,
+            'longitude' => 35.9106,
         ])
             ->assertCreated()
+            ->assertJsonPath('building', 'Science Faculty')
+            ->assertJsonPath('room_number', '204')
+            ->assertJsonPath('latitude', 32.0539)
             ->assertJsonPath('days', 'mon_wed')
             ->assertJsonPath('start_time', '11:00')
             ->assertJsonPath('instructor.id', $instructor->id);
@@ -82,7 +89,7 @@ class AdminTest extends TestCase
     {
         $course = Course::factory()->create();
         $student = User::factory()->create();
-        $base = ['course_id' => $course->id, 'number' => '1', 'semester' => '2026-1', 'days' => 'sun_tue_thu', 'start_time' => '08:00', 'end_time' => '09:00'];
+        $base = ['course_id' => $course->id, 'number' => '1', 'semester' => '2026-1', 'days' => 'sun_tue_thu', 'start_time' => '08:00', 'end_time' => '09:00', 'building' => 'IT Building', 'room_number' => '101'];
 
         $this->postJson('/api/admin/sections', $base + ['instructor_id' => $student->id])
             ->assertJsonPath('errors.instructor_id.0', 'Choose an instructor account.');
@@ -118,5 +125,29 @@ class AdminTest extends TestCase
         Sanctum::actingAs(User::factory()->instructor()->create());
         $this->putJson("/api/sections/{$section->id}/schedule", ['days' => 'mon_wed', 'start_time' => '09:30', 'end_time' => '10:30'])
             ->assertForbidden();
+    }
+
+    public function test_section_needs_a_building_and_room_but_gps_is_optional(): void
+    {
+        $course = Course::factory()->create();
+        $instructor = User::factory()->instructor()->create();
+        $base = ['course_id' => $course->id, 'number' => '1', 'semester' => '2026-1', 'instructor_id' => $instructor->id, 'days' => 'mon_wed', 'start_time' => '08:00', 'end_time' => '09:00'];
+
+        $this->postJson('/api/admin/sections', $base)->assertJsonValidationErrors(['building', 'room_number']);
+        $this->postJson('/api/admin/sections', $base + ['building' => 'IT Building', 'room_number' => '101', 'latitude' => 32])
+            ->assertJsonValidationErrors('longitude');
+        $this->postJson('/api/admin/sections', $base + ['building' => 'IT Building', 'room_number' => '101'])
+            ->assertCreated()
+            ->assertJsonPath('latitude', null);
+    }
+
+    public function test_admins_do_not_start_lectures(): void
+    {
+        $section = Section::factory()->create();
+
+        $this->postJson("/api/sections/{$section->id}/sessions")->assertForbidden();
+
+        Sanctum::actingAs($section->instructor);
+        $this->postJson("/api/sections/{$section->id}/sessions")->assertCreated();
     }
 }

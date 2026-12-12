@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api.dart';
+import '../location.dart';
 import '../models.dart';
 import '../widgets/schedule_fields.dart';
 
@@ -21,6 +22,11 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
   int? instructorId;
   final numberController = TextEditingController(text: '1');
   final semesterController = TextEditingController(text: '2026-1');
+  final buildingController = TextEditingController();
+  final roomController = TextEditingController();
+  final latitudeController = TextEditingController();
+  final longitudeController = TextEditingController();
+  bool locating = false;
   String days = 'sun_tue_thu';
   TimeOfDay? startTime;
   TimeOfDay? endTime;
@@ -38,6 +44,10 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
   void dispose() {
     numberController.dispose();
     semesterController.dispose();
+    buildingController.dispose();
+    roomController.dispose();
+    latitudeController.dispose();
+    longitudeController.dispose();
     super.dispose();
   }
 
@@ -61,6 +71,30 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
     }
   }
 
+  // Fills in the GPS point with where the admin is standing now.
+  Future<void> useMyLocation() async {
+    setState(() {
+      locating = true;
+      error = null;
+    });
+
+    final problem = await LocationHelper.askPermission();
+    final position = problem == null
+        ? await LocationHelper.getPreciseLocation()
+        : null;
+    if (!mounted) return;
+
+    setState(() {
+      locating = false;
+      if (position == null) {
+        error = problem ?? "Couldn't get your location. Type the GPS point instead, or leave it empty.";
+      } else {
+        latitudeController.text = position.latitude.toStringAsFixed(6);
+        longitudeController.text = position.longitude.toStringAsFixed(6);
+      }
+    });
+  }
+
   Future<void> save() async {
     if (courseId == null ||
         instructorId == null ||
@@ -69,6 +103,25 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
       setState(
         () => error =
             'Choose the course, the instructor, and the start and end time.',
+      );
+      return;
+    }
+    if (buildingController.text.trim().isEmpty ||
+        roomController.text.trim().isEmpty) {
+      setState(() => error = 'Enter the building and the room number.');
+      return;
+    }
+
+    // The GPS point is optional, but if one number is filled in, both must be.
+    final latitude = double.tryParse(latitudeController.text.trim());
+    final longitude = double.tryParse(longitudeController.text.trim());
+    final typedSomething =
+        latitudeController.text.trim().isNotEmpty ||
+        longitudeController.text.trim().isNotEmpty;
+    if (typedSomething && (latitude == null || longitude == null)) {
+      setState(
+        () => error =
+            'Enter both the latitude and the longitude, or leave both empty.',
       );
       return;
     }
@@ -87,6 +140,10 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
         days: days,
         startTime: timeText(startTime!),
         endTime: timeText(endTime!),
+        building: buildingController.text.trim(),
+        roomNumber: roomController.text.trim(),
+        latitude: latitude,
+        longitude: longitude,
       );
       if (!mounted) return;
       Navigator.pop(context);
@@ -171,6 +228,78 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
           onChanged: (value) => setState(() => instructorId = value),
         ),
         if (instructors.isEmpty) const Text('Add an instructor first.'),
+        const SizedBox(height: 24),
+        Text('Where it meets', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              flex: 2,
+              child: TextField(
+                controller: buildingController,
+                decoration: const InputDecoration(
+                  labelText: 'Building',
+                  hintText: 'e.g. IT Building',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                controller: roomController,
+                decoration: const InputDecoration(
+                  labelText: 'Room',
+                  hintText: 'e.g. 204',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: latitudeController,
+                decoration: const InputDecoration(
+                  labelText: 'Latitude',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                  signed: true,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                controller: longitudeController,
+                decoration: const InputDecoration(
+                  labelText: 'Longitude',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                  signed: true,
+                ),
+              ),
+            ),
+          ],
+        ),
+        TextButton.icon(
+          onPressed: locating ? null : useMyLocation,
+          icon: const Icon(Icons.my_location),
+          label: Text(
+            locating ? 'Finding your location...' : 'Use my current location',
+          ),
+        ),
+        const Text(
+          'The GPS point is optional (you can copy it from Google Maps). The instructor can '
+          'set it from inside the room later: Options, then Section location.',
+        ),
         const SizedBox(height: 24),
         ScheduleFields(
           days: days,

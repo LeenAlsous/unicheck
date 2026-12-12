@@ -39,8 +39,9 @@ class LectureSessionController extends Controller
      */
     public function store(Request $request, Section $section)
     {
-        if (! $section->canManage($request->user())) {
-            abort(403);
+        // Only the section's own instructor gives lectures (not admins).
+        if ($section->instructor_id != $request->user()->id) {
+            abort(403, 'Only the section\'s instructor can start a lecture.');
         }
 
         $request->validate([

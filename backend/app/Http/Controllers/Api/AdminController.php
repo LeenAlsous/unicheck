@@ -77,7 +77,7 @@ class AdminController extends Controller
     }
 
     /**
-     * Add a section of a course, with its instructor, days and time.
+     * Add a section of a course, with its instructor, days, time, building and room number.
      *
      * `days` is "sun_tue_thu" or "mon_wed"; times are "HH:MM".
      */
@@ -88,6 +88,12 @@ class AdminController extends Controller
             'number' => 'required|string|max:10',
             'semester' => 'required|string|max:20',
             'instructor_id' => 'required|integer|exists:users,id',
+            // Where it meets. The GPS point is optional here: the instructor can set it
+            // from inside the room later (Options, then Section location).
+            'building' => 'required|string|max:100',
+            'room_number' => 'required|string|max:50',
+            'latitude' => 'nullable|numeric|between:-90,90|required_with:longitude',
+            'longitude' => 'nullable|numeric|between:-180,180|required_with:latitude',
         ], SectionController::scheduleRules()), SectionController::scheduleMessages());
 
         $instructor = User::find($request->instructor_id);
@@ -107,6 +113,7 @@ class AdminController extends Controller
 
         $section = Section::create($request->only([
             'course_id', 'number', 'semester', 'instructor_id', 'days', 'start_time', 'end_time',
+            'building', 'room_number', 'latitude', 'longitude',
         ]));
 
         return response()->json($section->load(['course', 'instructor'])->loadCount('students'), 201);

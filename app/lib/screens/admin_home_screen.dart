@@ -6,11 +6,10 @@ import 'add_course_screen.dart';
 import 'add_section_screen.dart';
 import 'add_user_screen.dart';
 import 'change_password_screen.dart';
-import 'instructor_home_screen.dart';
 import 'login_screen.dart';
 
-/// The system admin's home: add students, instructors, courses and sections,
-/// and see every section.
+/// The system admin's home: add students, instructors, courses and sections.
+/// (Admins don't give lectures, so there is no list of sections here.)
 class AdminHomeScreen extends StatelessWidget {
   final User user;
 
@@ -84,17 +83,6 @@ class AdminHomeScreen extends StatelessWidget {
               subtitle: const Text('Course, instructor, days and time'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => open(context, const AddSectionScreen()),
-            ),
-          ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.list_alt),
-              title: const Text('All sections'),
-              subtitle: const Text(
-                'Students, excuses, location and time of each section',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => open(context, InstructorHomeScreen(user: user)),
             ),
           ),
         ],

@@ -120,7 +120,9 @@ enrollments are skipped.
 ## Admin and section times
 
 The system admin (seeded account `A0001`) logs in to the app and gets an **Admin** home:
-add a student, add an instructor, add a course, add a section, and see all sections. A section
+add a student, add an instructor, add a course and add a section. A new section needs its
+building and room number; its GPS point is optional (the instructor can set it from inside the
+room later). Admins don't give lectures: only a section's own instructor can start one. A section
 has days (**Sunday, Tuesday, Thursday** or **Monday, Wednesday**) and a start and end time;
 the admin sets them when adding the section, and its instructor can change them later
 (**Options** → **Section time**). Students and instructors see them on the course cards.
@@ -206,7 +208,7 @@ All paths start with `/api`. The API docs page shows the full request and respon
 | `POST` | `/admin/users` | Admin | Add a student or instructor (`university_id`, `name`, `role`); first password = university ID |
 | `GET` | `/admin/courses` | Admin | List courses |
 | `POST` | `/admin/courses` | Admin | Add a course (`code`, `name`, `max_absences`) |
-| `POST` | `/admin/sections` | Admin | Add a section (`course_id`, `number`, `semester`, `instructor_id`, `days`, `start_time`, `end_time`) |
+| `POST` | `/admin/sections` | Admin | Add a section (`course_id`, `number`, `semester`, `instructor_id`, `days`, `start_time`, `end_time`, `building`, `room_number`, optional `latitude`/`longitude`) |
 | `PUT` | `/sections/{section}/location` | Instructor | Set where the section meets: `building`, `room_number`, `latitude`, `longitude` (+ `accuracy_meters` when taken from GPS) |
 | `POST` | `/sections/{section}/students/import` | Instructor | Add students from an Excel/CSV `file` (headings `University ID`, `Name`) |
 | `GET` | `/sections/{section}/sessions` | Instructor | Past and current lectures with present/absent counts |

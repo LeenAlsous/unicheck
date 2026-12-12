@@ -426,8 +426,12 @@ class Api {
     required String days,
     required String startTime,
     required String endTime,
+    required String building,
+    required String roomNumber,
+    double? latitude, // optional: the instructor can set it from the room later
+    double? longitude,
   }) async {
-    await _post('/admin/sections', {
+    final body = <String, dynamic>{
       'course_id': courseId,
       'number': number,
       'semester': semester,
@@ -435,6 +439,13 @@ class Api {
       'days': days,
       'start_time': startTime,
       'end_time': endTime,
-    });
+      'building': building,
+      'room_number': roomNumber,
+    };
+    if (latitude != null && longitude != null) {
+      body['latitude'] = latitude;
+      body['longitude'] = longitude;
+    }
+    await _post('/admin/sections', body);
   }
 }
