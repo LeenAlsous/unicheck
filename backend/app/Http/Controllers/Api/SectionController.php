@@ -174,4 +174,41 @@ class SectionController extends Controller
 
         return $section->load(['course', 'instructor', 'defaultRoom', 'openSession'])->loadCount('students');
     }
+
+    /**
+     * Set when this section meets (its instructor or an admin).
+     *
+     * `days` is "sun_tue_thu" (Sunday, Tuesday, Thursday) or "mon_wed" (Monday, Wednesday);
+     * `start_time` and `end_time` are "HH:MM".
+     */
+    public function updateSchedule(Request $request, Section $section)
+    {
+        if (! $section->canManage($request->user())) {
+            abort(403);
+        }
+
+        $request->validate(self::scheduleRules(), self::scheduleMessages());
+
+        $section->update($request->only(['days', 'start_time', 'end_time']));
+
+        return $section->load(['course', 'instructor', 'defaultRoom', 'openSession'])->loadCount('students');
+    }
+
+    // Validation for a section's days and times. Also used when an admin creates a section.
+    public static function scheduleRules(): array
+    {
+        return [
+            'days' => 'required|in:sun_tue_thu,mon_wed',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' => 'required|date_format:H:i|after:start_time',
+        ];
+    }
+
+    public static function scheduleMessages(): array
+    {
+        return [
+            'days.in' => 'Choose Sunday, Tuesday, Thursday or Monday, Wednesday.',
+            'end_time.after' => 'The end time must be after the start time.',
+        ];
+    }
 }

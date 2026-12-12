@@ -203,4 +203,22 @@ void main() {
     expect(section.roomName, 'Science Faculty 204');
     expect(section.latitude, 32.0539);
   });
+
+  test('reads a section schedule', () {
+    final section = Section.fromJson({
+      'id': 4,
+      'number': '1',
+      'semester': '2026-1',
+      'course': {'id': 1, 'code': 'CS330', 'name': 'Database Systems'},
+      'instructor': {'id': 2, 'name': 'Dr. Instructor One'},
+      'default_room': null,
+      'days': 'mon_wed',
+      'start_time': '11:00',
+      'end_time': '12:30',
+      'open_session': null,
+    });
+
+    expect(section.scheduleLabel, 'Mon, Wed 11:00-12:30');
+    expect(daysLabel('sun_tue_thu'), 'Sun, Tue, Thu');
+  });
 }

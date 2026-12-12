@@ -30,6 +30,10 @@ exam schedule) and to see their excuses' status. Instructors use it to open the 
 and to review excuses: view the photo, then approve (the student becomes excused for that
 day) or reject.
 
+**Admin:** the admin's home adds students, instructors, courses and sections (with days and
+times). Each section's days and time show on its card; instructors change them under
+**Options** → **Section time**.
+
 **Section location:** instructors set where each section meets under **Options** →
 **Section location**: building, room number, and "Use my current location" while standing in
 the room. The app asks instructors (and students) for location permission when it opens.
@@ -88,6 +92,7 @@ lib/
 ├── qr_code.dart                      ← makes the rotating QR code (same recipe as the backend)
 ├── location.dart                     ← location permission and the phone's position
 ├── widgets/card_options.dart         ← the collapsible "Options" on course cards
+├── widgets/schedule_fields.dart      ← days + start/end time pickers
 └── screens/
     ├── start_screen.dart             ← checks if the user is already logged in
     ├── login_screen.dart
@@ -100,6 +105,9 @@ lib/
     ├── excuses_screen.dart           ← list of excuses (student: mine, instructor: all)
     ├── excuse_screen.dart            ← one excuse with its photo; instructor approves or rejects
     ├── section_location_screen.dart  ← instructor sets building, room number and GPS point
+    ├── section_time_screen.dart      ← instructor sets the section's days and time
+    ├── admin_home_screen.dart        ← admin: add students, instructors, courses, sections
+    ├── add_user_screen.dart / add_course_screen.dart / add_section_screen.dart
     ├── instructor_home_screen.dart   ← "My sections", tap one to start a lecture
     └── lecture_screen.dart           ← QR code + live attendance list
 ```

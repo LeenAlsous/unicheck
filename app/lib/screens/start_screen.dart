@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../models.dart';
+import 'admin_home_screen.dart';
 import 'change_password_screen.dart';
 import 'instructor_home_screen.dart';
 import 'login_screen.dart';
@@ -13,6 +14,8 @@ void openHomeScreen(BuildContext context, User user) {
   Widget home;
   if (user.mustChangePassword) {
     home = ChangePasswordScreen(user: user, mustChange: true);
+  } else if (user.role == 'admin') {
+    home = AdminHomeScreen(user: user);
   } else if (user.isStudent) {
     home = StudentHomeScreen(user: user);
   } else {

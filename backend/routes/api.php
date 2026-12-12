@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CheckInController;
@@ -35,6 +36,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/rooms', [RoomController::class, 'index']);
         Route::get('/sections/{section}/students', [SectionController::class, 'students']);
         Route::put('/sections/{section}/location', [SectionController::class, 'updateLocation']);
+        Route::put('/sections/{section}/schedule', [SectionController::class, 'updateSchedule']);
         Route::post('/sections/{section}/students/import', [SectionController::class, 'importStudents']);
         Route::get('/sections/{section}/sessions', [LectureSessionController::class, 'index']);
         Route::post('/sections/{section}/sessions', [LectureSessionController::class, 'store']);
@@ -42,5 +44,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/sessions/{session}/close', [LectureSessionController::class, 'close']);
         Route::get('/sessions/{session}/attendance', [AttendanceController::class, 'index']);
         Route::put('/sessions/{session}/attendance/{student}', [AttendanceController::class, 'update']);
+    });
+
+    // The system admin adds people, courses and sections.
+    Route::middleware('role:admin')->prefix('admin')->group(function () {
+        Route::get('/users', [AdminController::class, 'users']);
+        Route::post('/users', [AdminController::class, 'storeUser']);
+        Route::get('/courses', [AdminController::class, 'courses']);
+        Route::post('/courses', [AdminController::class, 'storeCourse']);
+        Route::post('/sections', [AdminController::class, 'storeSection']);
     });
 });

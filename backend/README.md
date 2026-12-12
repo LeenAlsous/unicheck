@@ -117,6 +117,14 @@ php artisan import:enrollments enrollments.xlsx   # University ID, Course code, 
 `Course name` and `Instructor ID`. Running an import twice is safe: existing accounts and
 enrollments are skipped.
 
+## Admin and section times
+
+The system admin (seeded account `A0001`) logs in to the app and gets an **Admin** home:
+add a student, add an instructor, add a course, add a section, and see all sections. A section
+has days (**Sunday, Tuesday, Thursday** or **Monday, Wednesday**) and a start and end time;
+the admin sets them when adding the section, and its instructor can change them later
+(**Options** → **Section time**). Students and instructors see them on the course cards.
+
 ## Section location
 
 Each section can have its own location, set by its instructor in the app (course card →
@@ -193,6 +201,12 @@ All paths start with `/api`. The API docs page shows the full request and respon
 | `DELETE` | `/devices/{device}` | Student | Remove a lost or sold phone (logs it out) |
 | `GET` | `/rooms` | Instructor | Rooms to choose from |
 | `GET` | `/sections/{section}/students` | Instructor | Class list |
+| `PUT` | `/sections/{section}/schedule` | Instructor | Set the section's `days` (`sun_tue_thu` or `mon_wed`), `start_time`, `end_time` ("HH:MM") |
+| `GET` | `/admin/users?role=` | Admin | List users (e.g. instructors) |
+| `POST` | `/admin/users` | Admin | Add a student or instructor (`university_id`, `name`, `role`); first password = university ID |
+| `GET` | `/admin/courses` | Admin | List courses |
+| `POST` | `/admin/courses` | Admin | Add a course (`code`, `name`, `max_absences`) |
+| `POST` | `/admin/sections` | Admin | Add a section (`course_id`, `number`, `semester`, `instructor_id`, `days`, `start_time`, `end_time`) |
 | `PUT` | `/sections/{section}/location` | Instructor | Set where the section meets: `building`, `room_number`, `latitude`, `longitude` (+ `accuracy_meters` when taken from GPS) |
 | `POST` | `/sections/{section}/students/import` | Instructor | Add students from an Excel/CSV `file` (headings `University ID`, `Name`) |
 | `GET` | `/sections/{section}/sessions` | Instructor | Past and current lectures with present/absent counts |

@@ -255,6 +255,20 @@ class Api {
     return Section.fromJson(data);
   }
 
+  /// Sets when a section meets. [days] is "sun_tue_thu" or "mon_wed"; times are "HH:MM".
+  static Future<void> setSectionSchedule(
+    int sectionId,
+    String days,
+    String startTime,
+    String endTime,
+  ) async {
+    await _put('/sections/$sectionId/schedule', {
+      'days': days,
+      'start_time': startTime,
+      'end_time': endTime,
+    });
+  }
+
   /// The students in a section.
   static Future<List<Student>> getStudents(int sectionId) async {
     final List data = await _get('/sections/$sectionId/students');
@@ -364,5 +378,63 @@ class Api {
   /// Instructors: [status] is "approved" or "rejected".
   static Future<void> reviewExcuse(int excuseId, String status) async {
     await _post('/excuses/$excuseId/review', {'status': status});
+  }
+
+  // ---------- Admin ----------
+
+  /// Users with a role, e.g. "instructor" to choose a section's instructor.
+  static Future<List<Student>> getUsers(String role) async {
+    final List data = await _get('/admin/users?role=$role');
+    return data.map((json) => Student.fromJson(json)).toList();
+  }
+
+  /// Adds a student or instructor. Their first password is their university ID.
+  static Future<void> addUser(
+    String universityId,
+    String name,
+    String role,
+  ) async {
+    await _post('/admin/users', {
+      'university_id': universityId,
+      'name': name,
+      'role': role,
+    });
+  }
+
+  static Future<List<Course>> getCourses() async {
+    final List data = await _get('/admin/courses');
+    return data.map((json) => Course.fromJson(json)).toList();
+  }
+
+  static Future<void> addCourse(
+    String code,
+    String name,
+    int maxAbsences,
+  ) async {
+    await _post('/admin/courses', {
+      'code': code,
+      'name': name,
+      'max_absences': maxAbsences,
+    });
+  }
+
+  static Future<void> addSection({
+    required int courseId,
+    required String number,
+    required String semester,
+    required int instructorId,
+    required String days,
+    required String startTime,
+    required String endTime,
+  }) async {
+    await _post('/admin/sections', {
+      'course_id': courseId,
+      'number': number,
+      'semester': semester,
+      'instructor_id': instructorId,
+      'days': days,
+      'start_time': startTime,
+      'end_time': endTime,
+    });
   }
 }

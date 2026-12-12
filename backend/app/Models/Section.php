@@ -13,7 +13,10 @@ class Section extends Model
     protected $fillable = [
         'course_id', 'number', 'semester', 'instructor_id', 'default_room_id',
         'building', 'room_number', 'latitude', 'longitude',
+        'days', 'start_time', 'end_time',
     ];
+
+    // days: "sun_tue_thu" or "mon_wed". start_time / end_time: "HH:MM", e.g. "08:00".
 
     // building, room_number, latitude, longitude: the section's own location, set by its
     // instructor (null until set). Students must be near this point to check in.

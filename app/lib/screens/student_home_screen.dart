@@ -148,7 +148,8 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
                       '${section.courseCode} - ${section.courseName}',
                     ),
                     subtitle: Text(
-                      '${section.instructorName}, section ${section.number}',
+                      '${section.instructorName}, section ${section.number}'
+                      '${section.scheduleLabel != null ? '\n${section.scheduleLabel}' : ''}',
                     ),
                     // Tapping the course also opens the scanner while check-in is open.
                     onTap: section.checkInOpen ? openScanner : null,

@@ -9,6 +9,7 @@ import 'change_password_screen.dart';
 import 'excuses_screen.dart';
 import 'login_screen.dart';
 import 'section_location_screen.dart';
+import 'section_time_screen.dart';
 import 'students_screen.dart';
 
 /// The sections an instructor teaches (admins see all sections).
@@ -175,6 +176,7 @@ class _InstructorHomeScreenState extends State<InstructorHomeScreen> {
                       '${section.courseCode} - ${section.courseName} (section ${section.number})',
                     ),
                     subtitle: Text(
+                      '${section.scheduleLabel != null ? '${section.scheduleLabel}\n' : ''}'
                       '${section.studentsCount} students'
                       '${section.roomName != null ? ', ${section.roomName}' : ''}'
                       ', ${section.semester}',
@@ -225,6 +227,21 @@ class _InstructorHomeScreenState extends State<InstructorHomeScreen> {
                             MaterialPageRoute(
                               builder: (context) =>
                                   SectionLocationScreen(section: section),
+                            ),
+                          );
+                          loadSections();
+                        },
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.schedule),
+                        title: const Text('Section time'),
+                        subtitle: Text(section.scheduleLabel ?? 'Not set yet'),
+                        onTap: () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  SectionTimeScreen(section: section),
                             ),
                           );
                           loadSections();

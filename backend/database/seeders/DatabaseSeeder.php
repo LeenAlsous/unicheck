@@ -42,10 +42,12 @@ class DatabaseSeeder extends Seeder
         $sectionA = Section::create([
             'course_id' => $databases->id, 'number' => '1', 'semester' => '2026-1',
             'instructor_id' => $instructor1->id, 'default_room_id' => $roomA->id,
+            'days' => 'sun_tue_thu', 'start_time' => '08:00', 'end_time' => '09:00',
         ]);
         $sectionB = Section::create([
             'course_id' => $dataStructures->id, 'number' => '1', 'semester' => '2026-1',
             'instructor_id' => $instructor2->id, 'default_room_id' => $roomB->id,
+            'days' => 'mon_wed', 'start_time' => '11:00', 'end_time' => '12:30',
         ]);
 
         // Students 1–8 in databases, 5–12 in data structures (5–8 take both).
