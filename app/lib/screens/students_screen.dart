@@ -1,7 +1,8 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/sections_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 
 /// The students in a section. The instructor can add students from an Excel file.
@@ -28,7 +29,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
   Future<void> loadStudents() async {
     try {
-      final result = await Api.getStudents(widget.section.id);
+      final result = await SectionsApi.getStudents(widget.section.id);
       if (!mounted) return;
       setState(() {
         students = result;
@@ -55,7 +56,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
     try {
       final file = files.first;
-      final result = await Api.importStudents(
+      final result = await SectionsApi.importStudents(
         widget.section.id,
         await file.readAsBytes(),
         file.name,

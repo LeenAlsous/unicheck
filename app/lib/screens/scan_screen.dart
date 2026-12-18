@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-import '../services/api.dart';
+import '../apis/check_in_api.dart';
+import '../services/api_service.dart';
 import '../services/location.dart';
 
 /// The student scans the QR code on the lecture screen to check in.
@@ -87,7 +88,7 @@ class _ScanScreenState extends State<ScanScreen> {
     await scanner.stop();
 
     try {
-      await Api.checkIn(
+      await CheckInApi.checkIn(
         code: code,
         latitude: position!.latitude,
         longitude: position!.longitude,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/excuses_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import 'excuse_screen.dart';
 
@@ -33,7 +34,7 @@ class _ExcusesScreenState extends State<ExcusesScreen> {
 
   Future<void> loadExcuses() async {
     try {
-      final result = await Api.getExcuses(widget.section.id);
+      final result = await ExcusesApi.getExcuses(widget.section.id);
       if (!mounted) return;
       setState(() {
         excuses = result;

@@ -2,7 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/excuses_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import 'excuses_screen.dart';
 
@@ -34,7 +35,7 @@ class _ExcuseScreenState extends State<ExcuseScreen> {
 
   Future<void> loadPhoto() async {
     try {
-      final bytes = await Api.getExcusePhoto(widget.excuse.id);
+      final bytes = await ExcusesApi.getExcusePhoto(widget.excuse.id);
       if (!mounted) return;
       setState(() => photo = bytes);
     } on ApiException catch (e) {
@@ -47,7 +48,7 @@ class _ExcuseScreenState extends State<ExcuseScreen> {
     setState(() => saving = true);
 
     try {
-      await Api.reviewExcuse(widget.excuse.id, status);
+      await ExcusesApi.reviewExcuse(widget.excuse.id, status);
       if (!mounted) return;
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(

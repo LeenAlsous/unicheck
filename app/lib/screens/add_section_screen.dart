@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/admin_api.dart';
+import '../services/api_service.dart';
 import '../services/location.dart';
 import '../models/models.dart';
 import '../widgets/schedule_fields.dart';
@@ -54,8 +55,8 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
   // The courses and instructors to choose from.
   Future<void> loadChoices() async {
     try {
-      final loadedCourses = await Api.getCourses();
-      final loadedInstructors = await Api.getUsers('instructor');
+      final loadedCourses = await AdminApi.getCourses();
+      final loadedInstructors = await AdminApi.getUsers('instructor');
       if (!mounted) return;
       setState(() {
         courses = loadedCourses;
@@ -132,7 +133,7 @@ class _AddSectionScreenState extends State<AddSectionScreen> {
     });
 
     try {
-      await Api.addSection(
+      await AdminApi.addSection(
         courseId: courseId!,
         number: numberController.text.trim(),
         semester: semesterController.text.trim(),

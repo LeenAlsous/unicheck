@@ -4,7 +4,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../services/api.dart';
+import '../apis/attendance_api.dart';
+import '../apis/lectures_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import '../services/qr_code.dart';
 
@@ -57,7 +59,7 @@ class _LectureScreenState extends State<LectureScreen> {
 
   Future<void> loadLecture() async {
     try {
-      final result = await Api.getLecture(widget.sessionId);
+      final result = await LecturesApi.getLecture(widget.sessionId);
       if (!mounted) return;
       setState(() => lecture = result);
       loadAttendance();
@@ -69,7 +71,7 @@ class _LectureScreenState extends State<LectureScreen> {
 
   Future<void> loadAttendance() async {
     try {
-      final result = await Api.getAttendance(widget.sessionId);
+      final result = await AttendanceApi.getAttendance(widget.sessionId);
       if (!mounted) return;
       setState(() => attendance = result);
 
@@ -115,7 +117,7 @@ class _LectureScreenState extends State<LectureScreen> {
     if (confirmed != true) return;
 
     try {
-      await Api.endLecture(widget.sessionId);
+      await LecturesApi.endLecture(widget.sessionId);
       await loadAttendance();
     } on ApiException catch (e) {
       showMessage(e.message);
@@ -140,7 +142,11 @@ class _LectureScreenState extends State<LectureScreen> {
     if (status == null) return;
 
     try {
-      await Api.markAttendance(widget.sessionId, student.studentId, status);
+      await AttendanceApi.markAttendance(
+        widget.sessionId,
+        student.studentId,
+        status,
+      );
       await loadAttendance();
     } on ApiException catch (e) {
       showMessage(e.message);

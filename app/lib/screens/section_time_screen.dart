@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/sections_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import '../widgets/schedule_fields.dart';
 
@@ -33,7 +34,7 @@ class _SectionTimeScreenState extends State<SectionTimeScreen> {
     });
 
     try {
-      await Api.setSectionSchedule(
+      await SectionsApi.setSectionSchedule(
         widget.section.id,
         days,
         timeText(startTime!),

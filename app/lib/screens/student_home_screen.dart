@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/auth_api.dart';
+import '../apis/sections_api.dart';
+import '../services/api_service.dart';
 import '../services/location.dart';
 import '../models/models.dart';
 import '../widgets/card_options.dart';
@@ -37,7 +39,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
 
   Future<void> loadSections() async {
     try {
-      final result = await Api.getSections();
+      final result = await SectionsApi.getSections();
       if (!mounted) return;
       setState(() {
         sections = result;
@@ -62,7 +64,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
   }
 
   Future<void> logout() async {
-    await Api.logout();
+    await AuthApi.logout();
     if (!mounted) return;
     Navigator.pushReplacement(
       context,

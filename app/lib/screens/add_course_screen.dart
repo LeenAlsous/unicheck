@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/admin_api.dart';
+import '../services/api_service.dart';
 
 /// The admin adds a course, e.g. CS330 Database Systems.
 class AddCourseScreen extends StatefulWidget {
@@ -43,7 +44,7 @@ class _AddCourseScreenState extends State<AddCourseScreen> {
     });
 
     try {
-      await Api.addCourse(
+      await AdminApi.addCourse(
         codeController.text.trim(),
         nameController.text.trim(),
         maxAbsences,

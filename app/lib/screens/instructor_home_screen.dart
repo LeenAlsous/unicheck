@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/auth_api.dart';
+import '../apis/lectures_api.dart';
+import '../apis/sections_api.dart';
+import '../services/api_service.dart';
 import '../services/location.dart';
 import '../models/models.dart';
 import 'lecture_screen.dart';
@@ -37,7 +40,7 @@ class _InstructorHomeScreenState extends State<InstructorHomeScreen> {
 
   Future<void> loadSections() async {
     try {
-      final result = await Api.getSections();
+      final result = await SectionsApi.getSections();
       if (!mounted) return;
       setState(() {
         sections = result;
@@ -80,7 +83,7 @@ class _InstructorHomeScreenState extends State<InstructorHomeScreen> {
       if (start != true) return;
 
       try {
-        sessionId = await Api.startLecture(section.id);
+        sessionId = await LecturesApi.startLecture(section.id);
       } on ApiException catch (e) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
@@ -104,7 +107,7 @@ class _InstructorHomeScreenState extends State<InstructorHomeScreen> {
   }
 
   Future<void> logout() async {
-    await Api.logout();
+    await AuthApi.logout();
     if (!mounted) return;
     Navigator.pushReplacement(
       context,

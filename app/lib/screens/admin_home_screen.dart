@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/auth_api.dart';
 import '../models/models.dart';
 import 'add_course_screen.dart';
 import 'add_section_screen.dart';
@@ -20,7 +20,7 @@ class AdminHomeScreen extends StatelessWidget {
   }
 
   Future<void> logout(BuildContext context) async {
-    await Api.logout();
+    await AuthApi.logout();
     if (!context.mounted) return;
     Navigator.pushReplacement(
       context,

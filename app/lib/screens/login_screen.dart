@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/auth_api.dart';
+import '../services/api_service.dart';
 import 'start_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -34,7 +35,10 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      final user = await Api.login(idController.text, passwordController.text);
+      final user = await AuthApi.login(
+        idController.text,
+        passwordController.text,
+      );
       if (!mounted) return;
       openHomeScreen(context, user);
     } on ApiException catch (e) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/auth_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import 'admin_home_screen.dart';
 import 'change_password_screen.dart';
@@ -49,7 +50,7 @@ class _StartScreenState extends State<StartScreen> {
     setState(() => error = null);
 
     try {
-      final user = await Api.loadSavedLogin();
+      final user = await AuthApi.loadSavedLogin();
       if (!mounted) return;
 
       if (user != null) {

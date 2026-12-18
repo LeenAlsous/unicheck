@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/sections_api.dart';
+import '../services/api_service.dart';
 import '../services/location.dart';
 import '../models/models.dart';
 
@@ -89,7 +90,7 @@ class _SectionLocationScreenState extends State<SectionLocationScreen> {
     });
 
     try {
-      await Api.setSectionLocation(
+      await SectionsApi.setSectionLocation(
         sectionId: widget.section.id,
         building: buildingController.text.trim(),
         roomNumber: roomController.text.trim(),

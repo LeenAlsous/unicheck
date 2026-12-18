@@ -82,15 +82,26 @@ Log in with a seeded account from the backend README, e.g. `S0001` (student) or 
 
 ## Code layout
 
-Kept simple on purpose: screens use `setState`, and all server calls are in one file.
+Kept simple on purpose: screens use `setState`, and the server calls are in one file per
+feature, matching the backend's controllers.
 
 ```
 lib/
 ├── main.dart                         ← starts the app
 ├── services/
-│   ├── api.dart                      ← every call to the backend (login, sections, ...)
+│   ├── api_service.dart              ← backend address, login token, sending requests, ApiException
+│   ├── phone_info.dart               ← the phone's ID and name, sent when logging in and checking in
 │   ├── qr_code.dart                  ← makes the rotating QR code (same recipe as the backend)
 │   └── location.dart                 ← location permission and the phone's position
+├── apis/                             ← the calls to the backend, one file per feature
+│   ├── auth_api.dart                 ← login, stay logged in, change password, log out
+│   ├── sections_api.dart             ← my sections, section location / time, students + import
+│   ├── check_in_api.dart             ← student checks in with the QR code and location
+│   ├── phones_api.dart               ← the student's phones
+│   ├── lectures_api.dart             ← start, show and end a lecture
+│   ├── attendance_api.dart           ← who checked in, mark a student by hand
+│   ├── excuses_api.dart              ← send, list, view the photo, approve / reject
+│   └── admin_api.dart                ← add users, courses and sections
 ├── models/                           ← one class per file (JSON → Dart)
 │   ├── models.dart                   ← exports them all: import this one file
 │   ├── user.dart / section.dart / course.dart / student.dart
@@ -118,8 +129,11 @@ lib/
     └── lecture_screen.dart           ← QR code + live attendance list
 ```
 
-To add a server call: add a method to `Api` in `services/api.dart`, then call it from a screen inside
-`try { ... } on ApiException catch (e) { ... }`. When the backend refuses something, it
+To add a server call: add a method to the feature's class in `apis/` (for example
+`ExcusesApi` in `apis/excuses_api.dart`; a new feature gets a new file) that sends the request
+with `ApiService.get` / `post` / `put` / `delete` / `upload`. Call it from a screen inside
+`try { ... } on ApiException catch (e) { ... }`, importing `services/api_service.dart` for
+`ApiException`. When the backend refuses something, it
 sends a message meant for the user (for example "This QR code has expired."), and
 `e.message` is that text, so the screen can just show it.
 

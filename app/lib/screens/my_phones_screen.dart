@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/phones_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 
 /// The phones the student has logged in from. A lost or sold phone can be removed here:
@@ -25,7 +26,7 @@ class _MyPhonesScreenState extends State<MyPhonesScreen> {
 
   Future<void> loadPhones() async {
     try {
-      final result = await Api.getMyPhones();
+      final result = await PhonesApi.getMyPhones();
       if (!mounted) return;
       setState(() {
         phones = result;
@@ -65,7 +66,7 @@ class _MyPhonesScreenState extends State<MyPhonesScreen> {
     if (confirmed != true) return;
 
     try {
-      await Api.removePhone(phone.id);
+      await PhonesApi.removePhone(phone.id);
       loadPhones();
     } on ApiException catch (e) {
       if (!mounted) return;

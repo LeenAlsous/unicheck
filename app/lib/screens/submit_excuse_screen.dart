@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../services/api.dart';
+import '../apis/excuses_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 
 /// A student sends an excuse for missing a lecture: the day, the reason, a note
@@ -74,7 +75,7 @@ class _SubmitExcuseScreenState extends State<SubmitExcuseScreen> {
     });
 
     try {
-      await Api.submitExcuse(
+      await ExcusesApi.submitExcuse(
         sectionId: widget.section.id,
         date: date,
         reason: reason,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/admin_api.dart';
+import '../services/api_service.dart';
 
 /// The admin adds a student or an instructor ([role] is "student" or "instructor").
 class AddUserScreen extends StatefulWidget {
@@ -38,7 +39,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
     });
 
     try {
-      await Api.addUser(
+      await AdminApi.addUser(
         idController.text.trim(),
         nameController.text.trim(),
         widget.role,

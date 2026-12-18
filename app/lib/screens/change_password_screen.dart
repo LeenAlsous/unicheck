@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../services/api.dart';
+import '../apis/auth_api.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import 'start_screen.dart';
 
@@ -46,7 +47,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     });
 
     try {
-      final user = await Api.changePassword(
+      final user = await AuthApi.changePassword(
         currentController.text,
         newController.text,
       );
