@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 import 'excuses_screen.dart';
 
 /// One excuse with its photo. Instructors can approve or reject it while it's waiting.

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:unicheck/models.dart';
+import 'package:unicheck/models/models.dart';
 
 // The JSON here is copied from real backend responses.
 void main() {

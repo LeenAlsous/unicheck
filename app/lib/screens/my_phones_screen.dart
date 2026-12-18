@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 
 /// The phones the student has logged in from. A lost or sold phone can be removed here:
 /// it gets logged out, and another student can then use it.

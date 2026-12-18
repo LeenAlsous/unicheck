@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../location.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../services/location.dart';
+import '../models/models.dart';
 import '../widgets/card_options.dart';
 import 'change_password_screen.dart';
 import 'excuses_screen.dart';

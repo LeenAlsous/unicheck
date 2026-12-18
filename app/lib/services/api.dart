@@ -5,7 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_udid/flutter_udid.dart';
 import 'package:http/http.dart' as http;
 
-import 'models.dart';
+import '../models/models.dart';
 
 /// An error from the server. [message] can be shown to the user as it is.
 class ApiException implements Exception {

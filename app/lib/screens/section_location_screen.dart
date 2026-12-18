@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../location.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../services/location.dart';
+import '../models/models.dart';
 
 /// The instructor sets where their section meets: the building, the room number, and the
 /// GPS point (their current location, taken inside the room). Students must be near this

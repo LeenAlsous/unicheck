@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:unicheck/qr_code.dart';
+import 'package:unicheck/services/qr_code.dart';
 
 void main() {
   // Same example as backend/tests/Unit/QrCodeServiceTest.php, so the app and the

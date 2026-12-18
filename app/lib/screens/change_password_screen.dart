@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 import 'start_screen.dart';
 
 /// Change the password. New accounts (first password = university ID) are sent here

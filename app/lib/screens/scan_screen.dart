@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-import '../api.dart';
-import '../location.dart';
+import '../services/api.dart';
+import '../services/location.dart';
 
 /// The student scans the QR code on the lecture screen to check in.
 ///

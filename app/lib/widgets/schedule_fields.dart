@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models.dart';
+import '../models/models.dart';
 
 /// Picks a section's days (Sun/Tue/Thu or Mon/Wed) and its start and end time.
 class ScheduleFields extends StatelessWidget {

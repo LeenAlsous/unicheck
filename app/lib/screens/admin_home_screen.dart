@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 import 'add_course_screen.dart';
 import 'add_section_screen.dart';
 import 'add_user_screen.dart';

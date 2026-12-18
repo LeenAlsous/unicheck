@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
+import '../services/api.dart';
 
 /// The admin adds a course, e.g. CS330 Database Systems.
 class AddCourseScreen extends StatefulWidget {

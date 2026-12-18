@@ -1,8 +1,8 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 
 /// The students in a section. The instructor can add students from an Excel file.
 class StudentsScreen extends StatefulWidget {

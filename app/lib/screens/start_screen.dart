@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 import 'admin_home_screen.dart';
 import 'change_password_screen.dart';
 import 'instructor_home_screen.dart';

@@ -4,9 +4,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../api.dart';
-import '../models.dart';
-import '../qr_code.dart';
+import '../services/api.dart';
+import '../models/models.dart';
+import '../services/qr_code.dart';
 
 /// A running lecture: the rotating QR code for students to scan, and the live list
 /// of who has checked in. On a big screen (the projector) they are side by side.

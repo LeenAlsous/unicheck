@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 import '../widgets/schedule_fields.dart';
 
 /// The instructor sets when their section meets: its days and its start and end time.

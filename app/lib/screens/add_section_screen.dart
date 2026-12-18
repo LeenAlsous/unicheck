@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../location.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../services/location.dart';
+import '../models/models.dart';
 import '../widgets/schedule_fields.dart';
 
 /// The admin adds a section of a course: its number, semester, instructor, days and time.

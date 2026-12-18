@@ -3,8 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 
 /// A student sends an excuse for missing a lecture: the day, the reason, a note
 /// and a photo of the document (e.g. a medical report or the exam schedule).

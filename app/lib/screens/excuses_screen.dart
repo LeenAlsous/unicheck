@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../api.dart';
-import '../models.dart';
+import '../services/api.dart';
+import '../models/models.dart';
 import 'excuse_screen.dart';
 
 /// A section's excuses. Students see their own; instructors see everyone's and

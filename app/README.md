@@ -87,12 +87,18 @@ Kept simple on purpose: screens use `setState`, and all server calls are in one 
 ```
 lib/
 ├── main.dart                         ← starts the app
-├── api.dart                          ← every call to the backend (login, sections, ...)
-├── models.dart                       ← User, Section, Lecture, AttendanceList (JSON → Dart)
-├── qr_code.dart                      ← makes the rotating QR code (same recipe as the backend)
-├── location.dart                     ← location permission and the phone's position
-├── widgets/card_options.dart         ← the collapsible "Options" on course cards
-├── widgets/schedule_fields.dart      ← days + start/end time pickers
+├── services/
+│   ├── api.dart                      ← every call to the backend (login, sections, ...)
+│   ├── qr_code.dart                  ← makes the rotating QR code (same recipe as the backend)
+│   └── location.dart                 ← location permission and the phone's position
+├── models/                           ← one class per file (JSON → Dart)
+│   ├── models.dart                   ← exports them all: import this one file
+│   ├── user.dart / section.dart / course.dart / student.dart
+│   ├── lecture.dart / attendance_list.dart / attendance_entry.dart
+│   └── excuse.dart / phone.dart / import_result.dart
+├── widgets/
+│   ├── card_options.dart             ← the collapsible "Options" on course cards
+│   └── schedule_fields.dart          ← days + start/end time pickers
 └── screens/
     ├── start_screen.dart             ← checks if the user is already logged in
     ├── login_screen.dart
@@ -112,7 +118,7 @@ lib/
     └── lecture_screen.dart           ← QR code + live attendance list
 ```
 
-To add a server call: add a method to `Api` in `api.dart`, then call it from a screen inside
+To add a server call: add a method to `Api` in `services/api.dart`, then call it from a screen inside
 `try { ... } on ApiException catch (e) { ... }`. When the backend refuses something, it
 sends a message meant for the user (for example "This QR code has expired."), and
 `e.message` is that text, so the screen can just show it.
