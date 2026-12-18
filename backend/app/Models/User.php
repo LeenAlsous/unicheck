@@ -13,10 +13,9 @@ class User extends Authenticatable
 
     protected $fillable = ['university_id', 'name', 'email', 'password', 'role', 'is_active', 'must_change_password'];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password'];
 
     protected $casts = [
-        'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'is_active' => 'boolean',
         'must_change_password' => 'boolean',
